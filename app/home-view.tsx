@@ -1,12 +1,14 @@
 import {
   ArrowRight,
   Check,
+  Menu,
   Share2,
   ShieldCheck,
 } from "lucide-react";
 import { blogIndexPath, locales, SITE_URL, type Locale } from "./blog-content";
 import {
   APP_SIGNUP_URL,
+  APP_URL,
   homePath,
   homeUrl,
   SAMPLE_WALL,
@@ -23,6 +25,7 @@ import { FooterMoneyNav } from "./footer-links";
 import { legalFooterLinks } from "./glance-content";
 import {
   aggregateOffer,
+  GITHUB_REPO_URL,
   itemListNode,
   softwareRef,
   speakableSpec,
@@ -463,6 +466,40 @@ export function HomeView({ copy, locale }: { copy: HomeCopy; locale: Locale }) {
             >
               {t.nav.openApp}
             </a>
+            {/* Mobile menu: keeps Blog, Pricing, Tools and language switcher reachable on < sm */}
+            <details className="relative sm:hidden">
+              <summary
+                aria-label="Menu"
+                className="grid h-9 w-9 cursor-pointer list-none place-items-center rounded-md border border-line bg-paper text-ink transition-colors hover:border-ink/30 [&::-webkit-details-marker]:hidden"
+              >
+                <Menu className="h-4 w-4" strokeWidth={2.2} />
+              </summary>
+              <div className="absolute right-0 mt-2 w-48 rounded-xl border border-line bg-paper p-3 shadow-lg">
+                <div className="flex flex-col gap-1">
+                  <a
+                    href="#pricing"
+                    className="rounded-md px-2.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-paper-2"
+                  >
+                    {t.nav.pricing}
+                  </a>
+                  <a
+                    href="#tools"
+                    className="rounded-md px-2.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-paper-2"
+                  >
+                    {t.tools.eyebrow}
+                  </a>
+                  <a
+                    href={blogPath}
+                    className="rounded-md px-2.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-paper-2"
+                  >
+                    {t.nav.blog}
+                  </a>
+                </div>
+                <div className="mt-2 border-t border-line pt-2">
+                  <LanguageLinks locale={locale} />
+                </div>
+              </div>
+            </details>
           </div>
         </div>
       </header>
@@ -563,7 +600,7 @@ export function HomeView({ copy, locale }: { copy: HomeCopy; locale: Locale }) {
                   </ul>
 
                   <a
-                    href="#brief"
+                    href={`${APP_URL}/signup?utm_source=drafttodone.io&utm_medium=owned_web&utm_campaign=pricing&plan=${(["pay_per_book", "weekly", "yearly"] as const)[i] ?? "pay_per_book"}&lang=${locale}`}
                     className={`group mt-7 inline-flex items-center justify-center gap-2 rounded-md px-5 py-3.5 text-[15px] font-medium transition-colors duration-200 ${
                       p.highlight
                         ? "bg-ink text-paper hover:bg-ink-soft"
@@ -810,6 +847,14 @@ export function HomeView({ copy, locale }: { copy: HomeCopy; locale: Locale }) {
                 {link.label}
               </a>
             ))}
+            <a
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted transition-colors hover:text-ink"
+            >
+              GitHub
+            </a>
             <a
               href="https://useneedle.net/directory/drafttodone"
               target="_blank"

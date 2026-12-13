@@ -118,20 +118,31 @@ export function SampleFlipbook({ copy }: { copy: FlipbookCopy }) {
             className="h-full w-full object-contain"
           />
         </div>
-        <button type="button" onClick={() => go(-1)} disabled={i === 0} aria-label={copy.prev} className={`${btn} absolute left-0 top-1/2 -translate-y-1/2 sm:-left-4`}>
+        <button type="button" onClick={() => go(-1)} disabled={i === 0} aria-label={copy.prev} className={`${btn} hidden sm:grid sm:absolute sm:-left-4 sm:top-1/2 sm:-translate-y-1/2`}>
           <ChevronLeft className="h-5 w-5" strokeWidth={2.25} />
         </button>
-        <button type="button" onClick={() => go(1)} disabled={i === total - 1} aria-label={copy.next} className={`${btn} absolute right-0 top-1/2 -translate-y-1/2 sm:-right-4`}>
+        <button type="button" onClick={() => go(1)} disabled={i === total - 1} aria-label={copy.next} className={`${btn} hidden sm:grid sm:absolute sm:-right-4 sm:top-1/2 sm:-translate-y-1/2`}>
           <ChevronRight className="h-5 w-5" strokeWidth={2.25} />
         </button>
       </div>
 
-      <p className="mt-4 text-center text-[14px] font-medium text-ink" aria-live="polite">
-        {page.caption}
-      </p>
-      <p className="mt-1 text-center text-[12px] tabular-nums text-faint">
-        {copy.counter.replace("{n}", String(i + 1)).replace("{total}", String(total)).replace("{pages}", String(book.pageCount))}
-      </p>
+      {/* Mobile prev/next controls sit cleanly below the page so they never cover book text. */}
+      <div className="mt-4 flex items-center justify-center gap-4">
+        <button type="button" onClick={() => go(-1)} disabled={i === 0} aria-label={copy.prev} className={`${btn} h-9 w-9 sm:hidden`}>
+          <ChevronLeft className="h-4 w-4" strokeWidth={2.25} />
+        </button>
+        <div className="text-center">
+          <p className="text-[14px] font-medium text-ink" aria-live="polite">
+            {page.caption}
+          </p>
+          <p className="mt-1 text-[12px] tabular-nums text-faint">
+            {copy.counter.replace("{n}", String(i + 1)).replace("{total}", String(total)).replace("{pages}", String(book.pageCount))}
+          </p>
+        </div>
+        <button type="button" onClick={() => go(1)} disabled={i === total - 1} aria-label={copy.next} className={`${btn} h-9 w-9 sm:hidden`}>
+          <ChevronRight className="h-4 w-4" strokeWidth={2.25} />
+        </button>
+      </div>
 
       {/* Every page, one tap away. Preloads them too, so flipping never waits. */}
       <div className="mt-5 flex justify-center gap-1.5 overflow-x-auto pb-1">

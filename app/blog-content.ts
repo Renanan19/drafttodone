@@ -114,7 +114,7 @@ export const blogCopy: Record<Locale, BlogCopy> = {
       "pen name strategy",
     ],
     eyebrow: "AI publishing knowledge base",
-    h1: "A complete SEO blog for building a modern publishing catalog.",
+    h1: "Practical guides for building a KDP publishing catalog.",
     subtitle:
       "Pillar guides for writers, indie publishers and operators who want repeatable workflows: niche research, manuscript quality, book metadata, covers and catalog systems.",
     pillarLabel: "Pillar guide",
@@ -153,7 +153,7 @@ export const blogCopy: Record<Locale, BlogCopy> = {
       "stratégie nom de plume",
     ],
     eyebrow: "Base de connaissance édition IA",
-    h1: "Un blog SEO complet pour bâtir un catalogue éditorial moderne.",
+    h1: "Des guides pratiques pour bâtir un catalogue Amazon KDP.",
     subtitle:
       "Des guides piliers pour auteurs, éditeurs indépendants et opérateurs qui veulent des workflows reproductibles : recherche de niche, qualité du manuscrit, métadonnées, couvertures et systèmes de catalogue.",
     pillarLabel: "Guide pilier",
@@ -192,7 +192,7 @@ export const blogCopy: Record<Locale, BlogCopy> = {
       "strategia pseudonimo",
     ],
     eyebrow: "Knowledge base per editoria IA",
-    h1: "Un blog SEO completo per costruire un catalogo editoriale moderno.",
+    h1: "Guide pratiche per costruire un catalogo Amazon KDP.",
     subtitle:
       "Guide pilastro per autori, editori indipendenti e operatori che vogliono workflow ripetibili: ricerca di nicchia, qualità del manoscritto, metadati, copertine e sistemi di catalogo.",
     pillarLabel: "Guida pilastro",
@@ -231,7 +231,7 @@ export const blogCopy: Record<Locale, BlogCopy> = {
       "Pseudonym Strategie",
     ],
     eyebrow: "Wissensbasis für KI-Publishing",
-    h1: "Ein vollständiger SEO-Blog für den Aufbau eines modernen Publishing-Katalogs.",
+    h1: "Praxisnahe Guides für deinen Amazon-KDP-Katalog.",
     subtitle:
       "Pillar-Guides für Autorinnen, Indie-Publisher und Operatoren, die wiederholbare Workflows wollen: Nischenrecherche, Manuskriptqualität, Metadaten, Cover und Katalogsysteme.",
     pillarLabel: "Pillar-Guide",

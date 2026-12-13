@@ -306,19 +306,19 @@ export default async function SolutionPage({ params }: SolutionPageProps) {
             aria-hidden
             className="pointer-events-none absolute inset-x-0 top-0 h-[460px] bg-[radial-gradient(60%_100%_at_50%_0%,rgba(169,240,214,0.26),transparent)]"
           />
-          <div className="relative mx-auto max-w-5xl px-5 py-16 text-center sm:px-6 sm:py-24">
-            <p className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 text-[13px] font-medium text-ink-soft shadow-sm">
+          <div className={`relative mx-auto max-w-5xl px-5 text-center sm:px-6 ${page.tool ? "py-10 sm:py-14" : "py-16 sm:py-24"}`}>
+            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 text-[13px] font-medium text-ink-soft shadow-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-mint" />
               {solution.eyebrow}
             </p>
-            <h1 className="text-balance font-display text-[2.75rem] font-medium leading-[1.05] tracking-[-0.015em] text-ink sm:text-6xl">
+            <h1 className="text-balance font-display text-[2.5rem] font-medium leading-[1.05] tracking-[-0.015em] text-ink sm:text-5xl">
               {solution.h1}
             </h1>
-            <p className="mx-auto mt-6 max-w-3xl text-balance text-lg leading-relaxed text-muted">
+            <p className="mx-auto mt-5 max-w-3xl text-balance text-lg leading-relaxed text-muted">
               {solution.lead}
             </p>
-            {!isEditorial && (
-              <div className="mt-9 flex flex-wrap items-center justify-center gap-2">
+            {!isEditorial && !page.tool && (
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
                 {solution.keywords.map((keyword) => (
                   <span
                     key={keyword}
@@ -331,14 +331,22 @@ export default async function SolutionPage({ params }: SolutionPageProps) {
               </div>
             )}
             <a
-              href={APP_SIGNUP_URL}
-              className="mt-10 inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-6 py-3.5 text-[15px] font-medium text-paper shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink-soft active:translate-y-0"
+              href={`${APP_SIGNUP_URL}&lang=${locale}`}
+              className="mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-6 py-3.5 text-[15px] font-medium text-paper shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink-soft active:translate-y-0"
             >
               {solution.cta}
               <ArrowRight className="h-4 w-4" strokeWidth={2.25} />
             </a>
           </div>
         </section>
+
+        {/* Interactive tools render immediately below the hero so visitors can use them without scrolling past SEO summaries. */}
+        {page.tool === "kdpRoyaltyCalculator" && <KdpRoyaltyCalculator locale={locale} />}
+        {page.tool === "kdpInteriorFormatter" && <KdpFormatter locale={locale} />}
+        {page.tool === "kdpKeywordSlots" && <KdpKeywordSlots locale={locale} />}
+        {page.tool === "kdpDescriptionFormatter" && <KdpDescriptionFormatter locale={locale} />}
+        {page.tool === "kdpCoverTemplate" && <KdpCoverTemplate locale={locale} />}
+        {page.tool === "kdpTitleScore" && <KdpTitleScore locale={locale} />}
 
         <AnswerBlock locale={locale} scope={solution.description} updated={page.updated} />
 
@@ -395,15 +403,6 @@ export default async function SolutionPage({ params }: SolutionPageProps) {
             </div>
           </section>
         )}
-
-        {/* A page named for a tool renders one. The union in `seo-pages.ts`
-            is what stops a "generator" page shipping as copy alone again. */}
-        {page.tool === "kdpRoyaltyCalculator" && <KdpRoyaltyCalculator locale={locale} />}
-        {page.tool === "kdpInteriorFormatter" && <KdpFormatter locale={locale} />}
-        {page.tool === "kdpKeywordSlots" && <KdpKeywordSlots locale={locale} />}
-        {page.tool === "kdpDescriptionFormatter" && <KdpDescriptionFormatter locale={locale} />}
-        {page.tool === "kdpCoverTemplate" && <KdpCoverTemplate locale={locale} />}
-        {page.tool === "kdpTitleScore" && <KdpTitleScore locale={locale} />}
 
         {solution.comparison && (
           <section id="comparison" className="border-b border-line/70">
